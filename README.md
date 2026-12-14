@@ -1,0 +1,25 @@
+# bocosoft-inc.github.io
+
+BoCoSoft's public website, served by GitHub Pages at https://bocosoft-inc.github.io/.
+Plain HTML and one stylesheet: no build step, no cookies, no analytics.
+
+| Page | URL | Use it for |
+|---|---|---|
+| Apps | `/` | Marketing URL |
+| Privacy policy | `/privacy/` | App Store Connect > App Privacy > Privacy Policy URL |
+| Support | `/support/` | App Store Connect > Support URL |
+
+Each app has an anchored section on both pages, so its App Store listing links straight to it:
+`https://bocosoft-inc.github.io/privacy/#world-newspapers` and `https://bocosoft-inc.github.io/support/#world-newspapers`.
+
+## Adding an app
+
+1. Check what the app really does: network calls, SDKs, iCloud, analytics, `PrivacyInfo.xcprivacy`.
+2. Add an `<h2 id="app-slug">` section to `privacy/index.html` after the last app, using the same headings as The World Newspapers (what stays on the device, what is sent, to whom, how long, how to turn it off).
+3. Add its entry to the table of contents, a section to `support/index.html` and a card to `index.html`.
+4. Update the effective date at the top of the policy.
+5. Make sure the App Store privacy label says the same thing as the policy.
+
+## Changing an app's data practices
+
+Update the app's section **before** the build that changes behaviour is submitted (Apple Guideline 5.1.1 and the Paid Applications Agreement 2.1 require an accurate policy). Analytics: name the provider, its server location and retention when the first vendor is wired in.
