@@ -1,0 +1,4 @@
+{
+ "about": "Stations listed here no longer play inside The World Newspapers; the app shows a link to their own player instead. Add a station id from radio.json to switch it off within minutes, no app update needed.",
+ "off": []
+}
