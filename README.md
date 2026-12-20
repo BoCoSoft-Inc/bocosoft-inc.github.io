@@ -23,3 +23,7 @@ Each app has an anchored section on both pages, so its App Store listing links s
 ## Changing an app's data practices
 
 Update the app's section **before** the build that changes behaviour is submitted (Apple Guideline 5.1.1 and the Paid Applications Agreement 2.1 require an accurate policy). Analytics: name the provider, its server location and retention when the first vendor is wired in.
+
+## World Newspapers radio switch-off list
+
+`world-newspapers/radio-off.json` lists radio station ids (from the app's `radio.json`) that must no longer play inside The World Newspapers. The app reads it when a country page shows radio; a listed station falls back to a link to its own player. To honour a station's request the same day, add its id here and merge: GitHub Pages serves it within minutes. Rules: World Newspapers `docs/radio.md`.
