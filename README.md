@@ -8,6 +8,10 @@ Plain HTML and one stylesheet: no build step, no cookies, no analytics.
 | Apps | `/` | Marketing URL |
 | Privacy policy | `/privacy/` | App Store Connect > App Privacy > Privacy Policy URL |
 | Support | `/support/` | App Store Connect > Support URL |
+| Privacy, Spanish | `/es/privacy/` | Privacy Policy URL of the Spanish listings (Axolotl Canal only) |
+| Support, Spanish | `/es/support/` | Support URL of the Spanish listings (Axolotl Canal only) |
+
+The Spanish pages say the same as the English ones about Axolotl Canal. Change both in the same pull request.
 
 Each app has an anchored section on both pages, so its App Store listing links straight to it:
 `https://bocosoft-inc.github.io/privacy/#world-newspapers` and `https://bocosoft-inc.github.io/support/#world-newspapers`.
