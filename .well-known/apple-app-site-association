@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["C2R4338P9D.BoCoSoft.Tiptoe"],
+        "components": [
+          { "/": "/nightstep/add/*", "comment": "A helper's message opens in the parent's Nightstep (tiptoe spec F-OVER.11). The card page stays in the browser." }
+        ]
+      }
+    ]
+  }
+}
