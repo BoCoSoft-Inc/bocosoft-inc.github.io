@@ -10,6 +10,8 @@ Plain HTML and one stylesheet: no build step, no cookies, no analytics.
 | Support | `/support/` | App Store Connect > Support URL |
 | Privacy, Spanish | `/es/privacy/` | Privacy Policy URL of the Spanish listings (Axolotl Canal only) |
 | Support, Spanish | `/es/support/` | Support URL of the Spanish listings (Axolotl Canal only) |
+| Telenanna, from an invitation | `/telenanna/` | The link the app puts in its invitations. Never move it. On release day follow the comment at the top of the file |
+| Telenanna demo video | `/telenanna/demo/` | Link for Apple's featuring request. Unlisted: no page links to it and search engines are asked to skip it |
 
 The Spanish pages say the same as the English ones about Axolotl Canal. Change both in the same pull request.
 
