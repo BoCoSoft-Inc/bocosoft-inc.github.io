@@ -19,7 +19,7 @@ test('a broken or foreign link opens nothing', () => {
 test('wrong kinds of values are left out', () => {
   const c = H.readCard(H.encode({ v: 1, h, s, n: 5, u: s - 1, f: { k: 'x', t: s }, d: { k: 'constructor', t: s }, c: [{ n: 'A', p: 'javascript:alert(1)' }, { n: 'B', p: '+1 (555) 010-0100' }] }));
   assert.equal(c.n, ''); assert.equal(c.u, undefined); assert.equal(c.f, undefined); assert.equal(c.d, undefined);
-  assert.deepEqual(c.c, [{ n: 'B', p: '+1 (555) 010-0100' }]);
+  assert.deepEqual(c.c, [{ n: 'B', p: '+1 (555) 010-0100', e: false }]);
 });
 
 test('numbers are never used twice, and every change counts up', () => {

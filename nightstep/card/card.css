@@ -28,6 +28,8 @@ button:active,.button:active{background:#36406f}
 .main:active{background:#f3c98d}
 .row{display:flex;flex-wrap:wrap;gap:.6rem}
 .row>*{flex:1 1 auto}
+.row a.button{flex-direction:column}
+.tag{color:var(--accent);font-size:.9rem}
 .plain{background:none;border-color:#4a5482}
 .danger{color:var(--danger)}
 .items{list-style:none;margin:0;padding:0}
