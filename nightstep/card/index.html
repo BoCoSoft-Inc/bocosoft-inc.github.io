@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Over to You: the card a parent sends from Nightstep (tiptoe spec F-OVER).
+     Everything on it is in the part of the link after the #, which is never sent to this or any server.
+     The policy below lets the page load only its own files and talk to nobody. Keep it. Keep this address for good. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#14182b">
+<title>Nightstep</title>
+<meta property="og:title" content="Over to You">
+<meta property="og:description" content="Opens in your browser. No app and no account needed.">
+<link rel="stylesheet" href="card.css">
+</head>
+<body>
+<main id="app"><noscript><p>This card needs JavaScript. Turn it on for this page, or ask the parent to call you.</p></noscript></main>
+<dialog id="ask" aria-labelledby="ask-title"></dialog>
+<script src="handover.js"></script>
+<script src="words.js"></script>
+<script src="card.js"></script>
+</body>
+</html>
