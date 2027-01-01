@@ -40,6 +40,10 @@ Update the app's section **before** the build that changes behaviour is submitte
 
 `world-newspapers/radio-off.json` lists radio station ids (from the app's `radio.json`) that must no longer play inside The World Newspapers. The app reads it when a country page shows radio; a listed station falls back to a link to its own player. To honour a station's request the same day, add its id here and merge: GitHub Pages serves it within minutes. Rules: World Newspapers `docs/radio.md`.
 
+## Links that open an app
+
+`.well-known/apple-app-site-association` tells iPhones which addresses open which app (Apple's universal links). Only `/nightstep/add/` does, in Nightstep. iPhones read it from Apple's copy, which can lag a day behind. Keep it valid JSON with no file ending.
+
 ## Nightstep card
 
 `nightstep/card/` and `nightstep/add/` are plain scripts with no build step. Their content policy lets them load only their own files and contact nobody: keep it that way, the privacy policy promises it. `handover.js` writes the same link format as `Handover.swift` in the tiptoe repo, so change both together. Cards already sent must keep working. Words in every language are in `words.js`. Test with `node --test tests/*.test.js`.

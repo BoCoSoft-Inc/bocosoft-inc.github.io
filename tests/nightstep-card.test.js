@@ -55,3 +55,10 @@ test('the message opens with its text', () => {
   assert.equal(H.smsLink('+1 (555) 010', 'a b&c', true), 'sms:+1555010&body=a%20b%26c');
   assert.equal(H.smsLink('', 'x', false), 'sms:?body=x');
 });
+
+test('the link in a helper\'s message opens the app, and the card stays in the browser', () => {
+  const file = require('node:fs').readFileSync(require('node:path').join(__dirname, '../.well-known/apple-app-site-association'), 'utf8');
+  const [app] = JSON.parse(file).applinks.details;
+  assert.deepEqual(app.appIDs, ['C2R4338P9D.BoCoSoft.Tiptoe']);
+  assert.deepEqual(app.components.map((c) => c['/']), ['/nightstep/add/*']);
+});
