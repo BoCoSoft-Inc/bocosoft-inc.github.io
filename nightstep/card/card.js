@@ -86,9 +86,10 @@
       if (rows.length) boxes.append(el('ul', { className: 'box facts', role: 'list' }, ...rows));
       if (card.m) boxes.append(el('section', { className: 'box know' }, el('h2', {}, W.know), el('p', { dir: 'auto' }, card.m)));
       if (card.p) boxes.append(el('section', { className: 'box' }, el('h2', {}, W.plan), el('p', { dir: 'auto' }, card.p)));
+      if (card.b) boxes.append(el('section', { className: 'box', id: 'bedtime' }, el('h2', {}, W.bedtime), el('p', { dir: 'auto' }, card.b)));
       if (card.a) boxes.append(el('section', { className: 'box' }, el('h2', {}, W.where), el('p', { dir: 'auto' }, card.a)));
       if (card.c.length) boxes.append(el('div', { className: 'row' }, ...card.c.map(c =>
-        el('a', { className: 'button', href: 'tel:' + c.p.replace(/[^+\d]/g, '') }, c.n ? t('call', { n: c.n }) : `${W.callNo} ${c.p}`))));
+        el('a', { className: 'button', href: 'tel:' + c.p.replace(/[^+\d]/g, '') }, ...(c.e ? [el('span', { className: 'tag' }, W.emergency)] : []), c.n ? t('call', { n: c.n }) : `${W.callNo} ${c.p}`))));
       kids.push(boxes);
       kids.push(el('h2', { id: 'log-title' }, W.log), el('div', { className: 'log', role: 'group', 'aria-labelledby': 'log-title' },
         el('button', { className: 'feed', id: 'bottle', on: () => bottle() }, W.bottle),
@@ -229,7 +230,8 @@
     say(text);
   }
   function send() {
-    const to = card.c.length ? card.c[0].p : '';
+    // Updates go to the parent, never to the emergency contact.
+    const parent = card.c.find(c => !c.e), to = parent ? parent.p : '';
     location.href = H.smsLink(to, message(), apple);
     sent(L.words.opened);
   }

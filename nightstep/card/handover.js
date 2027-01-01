@@ -35,14 +35,14 @@
   function readCard(fragment) {
     const o = decode(fragment);
     if (!o || !isTime(o.s)) return null;
-    const c = { h: o.h.toLowerCase(), s: o.s, n: text(o.n, 40), p: text(o.p, 300), m: text(o.m, 300), a: text(o.a, 300), oz: o.oz === true, c: [] };
+    const c = { h: o.h.toLowerCase(), s: o.s, n: text(o.n, 40), p: text(o.p, 300), b: text(o.b, 300), m: text(o.m, 300), a: text(o.a, 300), oz: o.oz === true, c: [] };
     if (isTime(o.u) && o.u > o.s) c.u = o.u;
     if (o.f && isTime(o.f.t) && ['breast', 'bottle', 'ate'].includes(o.f.k)) c.f = { k: o.f.k, t: o.f.t, ml: o.f.ml > 0 ? o.f.ml : 0, r: o.f.r === true };
     if (o.z && isTime(o.z.a)) c.z = { a: o.z.a }; else if (o.z && isTime(o.z.w)) c.z = { w: o.z.w };
     if (o.d && isTime(o.d.t) && ['wet', 'dirty', 'both', 'dry'].includes(o.d.k)) c.d = { k: o.d.k, t: o.d.t };
     if (Array.isArray(o.c)) for (const x of o.c.slice(0, 2)) {
       const phone = text(x && x.p, 30);
-      if (/^[+\d][\d\s().\-]{2,}$/.test(phone)) c.c.push({ n: text(x.n, 40), p: phone });
+      if (/^[+\d][\d\s().\-]{2,}$/.test(phone)) c.c.push({ n: text(x.n, 40), p: phone, e: x.e === true });
     }
     return c;
   }
