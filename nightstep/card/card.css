@@ -1,0 +1,56 @@
+:root{--ground:#14182b;--surface:#1e2440;--raise:#283056;--text:#f3eee3;--soft:#b4b9cc;--accent:#e8b26a;--feed:#c98b7b;--sleep:#8fa1d6;--diaper:#8fa89a;--food:#d3b27a;--danger:#f0a294;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--ground)}
+body{margin:0;color:var(--text);font:1.0625rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:34rem;margin:0 auto;padding:1.25rem 1rem calc(2rem + env(safe-area-inset-bottom))}
+h1,h2{font-family:ui-serif,Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2;text-wrap:balance}
+h1{font-size:2rem;margin:.1rem 0 .15rem;overflow-wrap:anywhere}
+h2{font-size:1.2rem;margin:1.75rem 0 .5rem}
+p{margin:.35rem 0}
+.soft{color:var(--soft)}
+.eyebrow{color:var(--accent);margin:0}
+.box{background:var(--surface);border-radius:1rem;padding:.85rem 1rem}
+.box h2{margin:0 0 .25rem;font-size:1.05rem}
+.box p{white-space:pre-line;overflow-wrap:anywhere}
+.stack{display:grid;gap:.75rem;margin-top:1rem}
+.know{border:1.5px solid var(--accent)}
+.facts{list-style:none;margin:0;padding:.35rem 1rem}
+.facts li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem 1rem;padding:.5rem 0}
+.facts li+li{border-top:1px solid #343c63}
+.facts span:last-child{color:var(--soft)}
+button,.button{font:inherit;color:var(--text);background:var(--raise);border:1.5px solid transparent;border-radius:.9rem;min-height:3rem;padding:.6rem 1rem;cursor:pointer;text-decoration:none;text-align:center;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation;transition:background-color .25s ease,border-color .25s ease,opacity .25s ease}
+button:active,.button:active{background:#36406f}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.log{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:.65rem}
+.log button{min-height:4.75rem;font-size:1.2rem;font-weight:600;background:var(--surface);overflow-wrap:anywhere}
+.log .feed{border-color:var(--feed)}.log .food{border-color:var(--food)}.log .sleep{border-color:var(--sleep)}.log .diaper{border-color:var(--diaper)}
+.main{background:var(--accent);color:#1b1608;font-weight:700;width:100%}
+.main:active{background:#f3c98d}
+.row{display:flex;flex-wrap:wrap;gap:.6rem}
+.row>*{flex:1 1 auto}
+.plain{background:none;border-color:#4a5482}
+.danger{color:var(--danger)}
+.items{list-style:none;margin:0;padding:0}
+.items li{display:flex;align-items:center;gap:.75rem;padding:.35rem 0;animation:in .35s ease both}
+.items li+li{border-top:1px solid #2c3458}
+.items span{flex:1;overflow-wrap:anywhere}
+.items button{min-height:2.75rem;padding:.4rem .9rem}
+label,.label{display:block;margin:.9rem 0 .3rem;color:var(--soft)}
+input{font:inherit;color:var(--text);background:var(--ground);border:1.5px solid #7480b3;border-radius:.75rem;min-height:3rem;padding:.5rem .8rem;width:100%}
+.amount{display:flex;align-items:center;gap:.75rem}
+.amount output{flex:1;text-align:center;font-size:1.35rem;font-variant-numeric:tabular-nums}
+.amount button{min-width:3.5rem;font-size:1.5rem;line-height:1}
+.kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr));gap:.6rem;border:0;margin:0;padding:0}
+.kinds button[aria-pressed=true]{border-color:var(--accent);background:#3a3550}
+dialog{color:var(--text);background:var(--surface);border:0;border-radius:1.25rem;padding:1.1rem 1.1rem 1.25rem;width:min(28rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);overflow:auto}
+dialog[open]{animation:in .3s ease both}
+dialog::backdrop{background:rgba(6,8,18,.7);animation:fade .3s ease both}
+dialog h2{margin:0}
+dialog .row{margin-top:1.1rem}
+.error{color:var(--danger);min-height:1.5rem;margin:.6rem 0 0}
+footer{margin-top:2rem;font-size:.95rem;color:var(--soft)}
+footer a{color:var(--soft)}
+[hidden]{display:none!important}
+@keyframes in{from{opacity:0;transform:translateY(.4rem)}}
+@keyframes fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::backdrop{animation:none!important;transition:none!important}}

@@ -11,6 +11,8 @@ Plain HTML and one stylesheet: no build step, no cookies, no analytics.
 | Privacy, Spanish | `/es/privacy/` | Privacy Policy URL of the Spanish listings (Axolotl Canal only) |
 | Support, Spanish | `/es/support/` | Support URL of the Spanish listings (Axolotl Canal only) |
 | Telenanna, from an invitation | `/telenanna/` | The link the app puts in its invitations. Never move it. On release day follow the comment at the top of the file |
+| Nightstep card | `/nightstep/card/` | The link a parent sends from Nightstep's Over to You (tiptoe spec F-OVER). What it shows is in the link after the `#`, never on the server. Never move it |
+| Nightstep, add a helper's log | `/nightstep/add/` | The link in a helper's message. Opens Nightstep, or shows the entries. Never move it |
 | Telenanna demo video | `/telenanna/demo/` | Link for Apple's featuring request. Unlisted: no page links to it and search engines are asked to skip it |
 
 The Spanish pages say the same as the English ones about Axolotl Canal. Change both in the same pull request.
@@ -37,3 +39,7 @@ Update the app's section **before** the build that changes behaviour is submitte
 ## World Newspapers radio switch-off list
 
 `world-newspapers/radio-off.json` lists radio station ids (from the app's `radio.json`) that must no longer play inside The World Newspapers. The app reads it when a country page shows radio; a listed station falls back to a link to its own player. To honour a station's request the same day, add its id here and merge: GitHub Pages serves it within minutes. Rules: World Newspapers `docs/radio.md`.
+
+## Nightstep card
+
+`nightstep/card/` and `nightstep/add/` are plain scripts with no build step. Their content policy lets them load only their own files and contact nobody: keep it that way, the privacy policy promises it. `handover.js` writes the same link format as `Handover.swift` in the tiptoe repo, so change both together. Cards already sent must keep working. Words in every language are in `words.js`. Test with `node --test tests/*.test.js`.
